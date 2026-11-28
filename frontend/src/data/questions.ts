@@ -1,665 +1,574 @@
+export type QuestionType = 'mcq' | 'fill_blank' | 'match_pairs' | 'true_false' | 'multiple_select';
+
 export interface Question {
   id: number;
+  type: QuestionType;
   question: string;
   options: string[];
   correctAnswer: string;
   category: string;
+  pairs?: { left: string; right: string }[];
 }
 
 export const questions: Question[] = [
-  // Data Structures Questions (1-15)
   {
-    id: 1,
-    question: "What is the time complexity of inserting an element at the beginning of a linked list?",
-    options: ["O(1)", "O(n)", "O(log n)", "O(n²)"],
-    correctAnswer: "O(1)",
-    category: "Data Structures"
+    id: 1, type: "mcq",
+    question: "Which asymptotic notation represents an upper bound on an algorithm's growth rate?",
+    options: ["Big-O", "Big-Omega", "Big-Theta", "Little-o"],
+    correctAnswer: "Big-O",
+    category: "Algorithm Analysis",
   },
   {
-    id: 2,
-    question: "Which data structure follows LIFO (Last In First Out) principle?",
-    options: ["Queue", "Stack", "Array", "Linked List"],
-    correctAnswer: "Stack",
-    category: "Data Structures"
+    id: 15, type: "true_false",
+    question: "Big-O notation gives an asymptotic upper bound.",
+    options: ["True", "False"],
+    correctAnswer: "True",
+    category: "Algorithm Analysis",
   },
   {
-    id: 3,
-    question: "What is the maximum number of nodes at level 'l' of a binary tree?",
-    options: ["2^l", "2^(l-1)", "2^(l+1)", "l^2"],
-    correctAnswer: "2^l",
-    category: "Data Structures"
+    id: 29, type: "fill_blank",
+    question: "The asymptotic notation used for a lower bound is ______.",
+    options: [],
+    correctAnswer: "Big-Omega",
+    category: "Algorithm Analysis",
   },
   {
-    id: 4,
-    question: "Which of the following is NOT a linear data structure?",
-    options: ["Array", "Stack", "Queue", "Tree"],
-    correctAnswer: "Tree",
-    category: "Data Structures"
-  },
-  {
-    id: 5,
-    question: "In a hash table, what is the process of handling collisions using linked lists called?",
-    options: ["Open Addressing", "Chaining", "Double Hashing", "Quadratic Probing"],
-    correctAnswer: "Chaining",
-    category: "Data Structures"
-  },
-
-  // Algorithms Questions (6-20)
-  {
-    id: 6,
-    question: "What is the worst-case time complexity of Quick Sort?",
-    options: ["O(n log n)", "O(n²)", "O(n)", "O(log n)"],
-    correctAnswer: "O(n²)",
-    category: "Algorithms"
-  },
-  {
-    id: 7,
-    question: "Which algorithm is used to find the shortest path between all pairs of vertices?",
-    options: ["Dijkstra's Algorithm", "Floyd-Warshall Algorithm", "Bellman-Ford Algorithm", "DFS"],
-    correctAnswer: "Floyd-Warshall Algorithm",
-    category: "Algorithms"
-  },
-  {
-    id: 8,
-    question: "Binary Search works on which principle?",
-    options: ["Divide and Conquer", "Dynamic Programming", "Greedy Method", "Backtracking"],
-    correctAnswer: "Divide and Conquer",
-    category: "Algorithms"
-  },
-  {
-    id: 9,
-    question: "Which sorting algorithm is stable and has O(n log n) time complexity in all cases?",
-    options: ["Quick Sort", "Heap Sort", "Merge Sort", "Selection Sort"],
-    correctAnswer: "Merge Sort",
-    category: "Algorithms"
-  },
-  {
-    id: 10,
-    question: "What is the time complexity of BFS (Breadth-First Search) for a graph with V vertices and E edges?",
-    options: ["O(V)", "O(E)", "O(V + E)", "O(V * E)"],
-    correctAnswer: "O(V + E)",
-    category: "Algorithms"
-  },
-
-  // Object-Oriented Programming Questions (11-25)
-  {
-    id: 11,
-    question: "Which of the following is NOT a pillar of Object-Oriented Programming?",
-    options: ["Encapsulation", "Inheritance", "Polymorphism", "Compilation"],
-    correctAnswer: "Compilation",
-    category: "OOP"
-  },
-  {
-    id: 12,
-    question: "What is method overloading?",
-    options: [
-      "Same method name with different parameters",
-      "Different method names with same parameters",
-      "Same method in different classes",
-      "Method with no parameters"
+    id: 43, type: "match_pairs",
+    question: "Match each notation with its meaning.",
+    options: [],
+    correctAnswer: "{\"Big-O\": \"Upper bound\", \"Big-Omega\": \"Lower bound\", \"Big-Theta\": \"Tight bound\"}",
+    category: "Algorithm Analysis",
+    pairs: [
+      { left: "Big-O", right: "Upper bound" },
+      { left: "Big-Omega", right: "Lower bound" },
+      { left: "Big-Theta", right: "Tight bound" },
     ],
-    correctAnswer: "Same method name with different parameters",
-    category: "OOP"
   },
   {
-    id: 13,
-    question: "Which access modifier allows access from anywhere in the program?",
-    options: ["private", "protected", "public", "default"],
-    correctAnswer: "public",
-    category: "OOP"
+    id: 57, type: "multiple_select",
+    question: "Which of the following are asymptotic notations?",
+    options: ["Big-O", "Big-Omega", "Big-Theta", "Binary search"],
+    correctAnswer: "[\"Big-O\", \"Big-Omega\", \"Big-Theta\"]",
+    category: "Algorithm Analysis",
   },
   {
-    id: 14,
-    question: "What is the concept of hiding implementation details called?",
-    options: ["Abstraction", "Encapsulation", "Inheritance", "Polymorphism"],
-    correctAnswer: "Encapsulation",
-    category: "OOP"
+    id: 2, type: "mcq",
+    question: "What is the time complexity of binary search on a sorted array?",
+    options: ["O(n)", "O(log n)", "O(n log n)", "O(1)"],
+    correctAnswer: "O(log n)",
+    category: "Divide and Conquer",
   },
   {
-    id: 15,
-    question: "In Java, which keyword is used to inherit a class?",
-    options: ["inherits", "extends", "implements", "super"],
-    correctAnswer: "extends",
-    category: "OOP"
-  },
-
-  // Database Management Systems Questions (16-30)
-  {
-    id: 16,
-    question: "What does ACID stand for in database management?",
-    options: [
-      "Atomicity, Consistency, Isolation, Durability",
-      "Association, Consistency, Isolation, Durability",
-      "Atomicity, Concurrency, Isolation, Durability",
-      "Atomicity, Consistency, Integration, Durability"
-    ],
-    correctAnswer: "Atomicity, Consistency, Isolation, Durability",
-    category: "DBMS"
+    id: 16, type: "true_false",
+    question: "Binary search can be applied directly to any unsorted array.",
+    options: ["True", "False"],
+    correctAnswer: "False",
+    category: "Divide and Conquer",
   },
   {
-    id: 17,
-    question: "Which normal form eliminates partial dependencies?",
-    options: ["1NF", "2NF", "3NF", "BCNF"],
-    correctAnswer: "2NF",
-    category: "DBMS"
-  },
-  {
-    id: 18,
-    question: "What is a foreign key?",
-    options: [
-      "A key from another table",
-      "A primary key in the same table",
-      "A unique key",
-      "An index key"
-    ],
-    correctAnswer: "A key from another table",
-    category: "DBMS"
-  },
-  {
-    id: 19,
-    question: "Which SQL command is used to remove duplicates?",
-    options: ["UNIQUE", "DISTINCT", "REMOVE", "DELETE"],
-    correctAnswer: "DISTINCT",
-    category: "DBMS"
-  },
-  {
-    id: 20,
-    question: "What is the purpose of indexing in databases?",
-    options: [
-      "To store data",
-      "To speed up query execution",
-      "To maintain relationships",
-      "To backup data"
-    ],
-    correctAnswer: "To speed up query execution",
-    category: "DBMS"
-  },
-
-  // Operating Systems Questions (21-35)
-  {
-    id: 21,
-    question: "What is a deadlock in operating systems?",
-    options: [
-      "A process that runs indefinitely",
-      "Two or more processes waiting for each other",
-      "A process that uses too much memory",
-      "A crashed process"
-    ],
-    correctAnswer: "Two or more processes waiting for each other",
-    category: "Operating Systems"
-  },
-  {
-    id: 22,
-    question: "Which scheduling algorithm gives the shortest average waiting time?",
-    options: ["FCFS", "SJF", "Round Robin", "Priority"],
-    correctAnswer: "SJF",
-    category: "Operating Systems"
-  },
-  {
-    id: 23,
-    question: "What is virtual memory?",
-    options: [
-      "Physical RAM",
-      "Cache memory",
-      "Simulated memory using disk space",
-      "ROM memory"
-    ],
-    correctAnswer: "Simulated memory using disk space",
-    category: "Operating Systems"
-  },
-  {
-    id: 24,
-    question: "Which of the following is NOT a process state?",
-    options: ["Running", "Waiting", "Ready", "Compiled"],
-    correctAnswer: "Compiled",
-    category: "Operating Systems"
-  },
-  {
-    id: 25,
-    question: "What is the main function of a file system?",
-    options: [
-      "Execute programs",
-      "Manage memory",
-      "Organize and store files",
-      "Handle interrupts"
-    ],
-    correctAnswer: "Organize and store files",
-    category: "Operating Systems"
-  },
-
-  // Computer Networks Questions (26-40)
-  {
-    id: 26,
-    question: "What does TCP stand for?",
-    options: [
-      "Transmission Control Protocol",
-      "Transfer Control Protocol",
-      "Transport Control Protocol",
-      "Technical Control Protocol"
-    ],
-    correctAnswer: "Transmission Control Protocol",
-    category: "Computer Networks"
-  },
-  {
-    id: 27,
-    question: "Which layer of the OSI model is responsible for routing?",
-    options: ["Physical", "Data Link", "Network", "Transport"],
-    correctAnswer: "Network",
-    category: "Computer Networks"
-  },
-  {
-    id: 28,
-    question: "What is the maximum segment size in TCP?",
-    options: ["64 KB", "1500 bytes", "65535 bytes", "It varies"],
-    correctAnswer: "It varies",
-    category: "Computer Networks"
-  },
-  {
-    id: 29,
-    question: "Which protocol is used for email transmission?",
-    options: ["HTTP", "FTP", "SMTP", "DNS"],
-    correctAnswer: "SMTP",
-    category: "Computer Networks"
-  },
-  {
-    id: 30,
-    question: "What is the purpose of ARP (Address Resolution Protocol)?",
-    options: [
-      "Translate IP to MAC address",
-      "Translate domain names to IP",
-      "Route packets",
-      "Encrypt data"
-    ],
-    correctAnswer: "Translate IP to MAC address",
-    category: "Computer Networks"
-  },
-
-  // Software Engineering Questions (31-45)
-  {
-    id: 31,
-    question: "Which software development model follows a linear sequential approach?",
-    options: ["Agile", "Waterfall", "Spiral", "RAD"],
-    correctAnswer: "Waterfall",
-    category: "Software Engineering"
-  },
-  {
-    id: 32,
-    question: "What is the purpose of unit testing?",
-    options: [
-      "Test the entire system",
-      "Test individual components",
-      "Test user interface",
-      "Test database"
-    ],
-    correctAnswer: "Test individual components",
-    category: "Software Engineering"
-  },
-  {
-    id: 33,
-    question: "Which UML diagram shows the interaction between objects over time?",
-    options: ["Class Diagram", "Use Case Diagram", "Sequence Diagram", "Activity Diagram"],
-    correctAnswer: "Sequence Diagram",
-    category: "Software Engineering"
-  },
-  {
-    id: 34,
-    question: "What is refactoring?",
-    options: [
-      "Adding new features",
-      "Fixing bugs",
-      "Improving code structure without changing functionality",
-      "Testing code"
-    ],
-    correctAnswer: "Improving code structure without changing functionality",
-    category: "Software Engineering"
-  },
-  {
-    id: 35,
-    question: "Which principle states that software entities should be open for extension but closed for modification?",
-    options: [
-      "Single Responsibility Principle",
-      "Open/Closed Principle",
-      "Liskov Substitution Principle",
-      "Dependency Inversion Principle"
-    ],
-    correctAnswer: "Open/Closed Principle",
-    category: "Software Engineering"
-  },
-
-  // Programming Languages Questions (36-50)
-  {
-    id: 36,
-    question: "Which of the following is a dynamically typed language?",
-    options: ["C++", "Java", "Python", "C#"],
-    correctAnswer: "Python",
-    category: "Programming Languages"
-  },
-  {
-    id: 37,
-    question: "What is garbage collection?",
-    options: [
-      "Deleting unused files",
-      "Automatic memory management",
-      "Code optimization",
-      "Error handling"
-    ],
-    correctAnswer: "Automatic memory management",
-    category: "Programming Languages"
-  },
-  {
-    id: 38,
-    question: "Which keyword is used to define a constant in C++?",
-    options: ["final", "const", "static", "readonly"],
-    correctAnswer: "const",
-    category: "Programming Languages"
-  },
-  {
-    id: 39,
-    question: "What does JVM stand for?",
-    options: [
-      "Java Virtual Machine",
-      "Java Variable Manager",
-      "Java Version Manager",
-      "Java Verification Module"
-    ],
-    correctAnswer: "Java Virtual Machine",
-    category: "Programming Languages"
-  },
-  {
-    id: 40,
-    question: "Which data type in Python is ordered and changeable?",
-    options: ["Tuple", "Set", "List", "Dictionary"],
-    correctAnswer: "List",
-    category: "Programming Languages"
-  },
-
-  // Computer Architecture Questions (41-55)
-  {
-    id: 41,
-    question: "What is the purpose of cache memory?",
-    options: [
-      "Permanent storage",
-      "Backup storage",
-      "Fast temporary storage",
-      "Virtual storage"
-    ],
-    correctAnswer: "Fast temporary storage",
-    category: "Computer Architecture"
-  },
-  {
-    id: 42,
-    question: "Which component of CPU performs arithmetic and logical operations?",
-    options: ["Control Unit", "ALU", "Registers", "Cache"],
-    correctAnswer: "ALU",
-    category: "Computer Architecture"
-  },
-  {
-    id: 43,
-    question: "What is pipelining in CPU?",
-    options: [
-      "Parallel execution of instructions",
-      "Sequential execution of instructions",
-      "Storage of instructions",
-      "Decoding of instructions"
-    ],
-    correctAnswer: "Parallel execution of instructions",
-    category: "Computer Architecture"
-  },
-  {
-    id: 44,
-    question: "Which memory has the fastest access time?",
-    options: ["RAM", "Cache", "Hard Disk", "ROM"],
-    correctAnswer: "Cache",
-    category: "Computer Architecture"
-  },
-  {
-    id: 45,
-    question: "What is the word size of a 64-bit processor?",
-    options: ["32 bits", "64 bits", "128 bits", "16 bits"],
-    correctAnswer: "64 bits",
-    category: "Computer Architecture"
-  },
-
-  // Discrete Mathematics Questions (46-60)
-  {
-    id: 46,
-    question: "What is the complement of the set {1, 2, 3} in the universal set {1, 2, 3, 4, 5}?",
-    options: ["{1, 2, 3}", "{4, 5}", "{1, 2, 3, 4, 5}", "{}"],
-    correctAnswer: "{4, 5}",
-    category: "Discrete Mathematics"
-  },
-  {
-    id: 47,
-    question: "How many edges does a complete graph with n vertices have?",
-    options: ["n", "n-1", "n(n-1)/2", "n²"],
-    correctAnswer: "n(n-1)/2",
-    category: "Discrete Mathematics"
-  },
-  {
-    id: 48,
-    question: "What is the logical equivalent of 'NOT (A AND B)'?",
-    options: ["NOT A OR NOT B", "NOT A AND NOT B", "A OR B", "A AND B"],
-    correctAnswer: "NOT A OR NOT B",
-    category: "Discrete Mathematics"
-  },
-  {
-    id: 49,
-    question: "In how many ways can 5 people be arranged in a row?",
-    options: ["25", "120", "60", "5"],
-    correctAnswer: "120",
-    category: "Discrete Mathematics"
-  },
-  {
-    id: 50,
-    question: "What is the chromatic number of a tree with n vertices (n > 1)?",
-    options: ["1", "2", "3", "n"],
-    correctAnswer: "2",
-    category: "Discrete Mathematics"
-  },
-
-  // Theory of Computation Questions (51-65)
-  {
-    id: 51,
-    question: "Which automaton can recognize context-free languages?",
-    options: ["Finite Automaton", "Pushdown Automaton", "Turing Machine", "Linear Bounded Automaton"],
-    correctAnswer: "Pushdown Automaton",
-    category: "Theory of Computation"
-  },
-  {
-    id: 52,
-    question: "What is the pumping lemma used for?",
-    options: [
-      "Proving a language is regular",
-      "Proving a language is not regular",
-      "Converting NFA to DFA",
-      "Minimizing automata"
-    ],
-    correctAnswer: "Proving a language is not regular",
-    category: "Theory of Computation"
-  },
-  {
-    id: 53,
-    question: "Which of the following problems is undecidable?",
-    options: [
-      "Whether a CFG generates a finite language",
-      "Whether two DFAs are equivalent",
-      "The Halting Problem",
-      "Whether a regular expression matches a string"
-    ],
-    correctAnswer: "The Halting Problem",
-    category: "Theory of Computation"
-  },
-  {
-    id: 54,
-    question: "What is the time complexity class P?",
-    options: [
-      "Problems solvable in polynomial time",
-      "Problems solvable in exponential time",
-      "Problems solvable in logarithmic time",
-      "Problems solvable in constant time"
-    ],
-    correctAnswer: "Problems solvable in polynomial time",
-    category: "Theory of Computation"
-  },
-  {
-    id: 55,
-    question: "Which grammar generates the language {aⁿbⁿ | n ≥ 1}?",
-    options: [
-      "Regular Grammar",
-      "Context-Free Grammar",
-      "Context-Sensitive Grammar",
-      "Unrestricted Grammar"
-    ],
-    correctAnswer: "Context-Free Grammar",
-    category: "Theory of Computation"
-  },
-
-  // Web Technologies Questions (56-70)
-  {
-    id: 56,
-    question: "What does HTML stand for?",
-    options: [
-      "Hyper Text Markup Language",
-      "High Tech Modern Language",
-      "Home Tool Markup Language",
-      "Hyperlink and Text Markup Language"
-    ],
-    correctAnswer: "Hyper Text Markup Language",
-    category: "Web Technologies"
-  },
-  {
-    id: 57,
-    question: "Which CSS property is used to change the text color of an element?",
-    options: ["color", "text-color", "font-color", "background-color"],
-    correctAnswer: "color",
-    category: "Web Technologies"
-  },
-  {
-    id: 58,
-    question: "What is the correct way to include an external JavaScript file?",
-    options: [
-      "<script href='script.js'>",
-      "<script src='script.js'>",
-      "<javascript src='script.js'>",
-      "<js src='script.js'>"
-    ],
-    correctAnswer: "<script src='script.js'>",
-    category: "Web Technologies"
-  },
-  {
-    id: 59,
-    question: "Which HTTP method is used to retrieve data from a server?",
-    options: ["POST", "PUT", "GET", "DELETE"],
-    correctAnswer: "GET",
-    category: "Web Technologies"
-  },
-  {
-    id: 60,
-    question: "What is the purpose of the alt attribute in HTML img tag?",
-    options: [
-      "To specify image alignment",
-      "To provide alternative text for images",
-      "To set image size",
-      "To add image border"
-    ],
-    correctAnswer: "To provide alternative text for images",
-    category: "Web Technologies"
-  },
-
-  // Additional Computer Engineering Questions (61-70)
-  {
-    id: 61,
-    question: "What is the main advantage of IPv6 over IPv4?",
-    options: [
-      "Faster transmission",
-      "Better security",
-      "Larger address space",
-      "Lower cost"
-    ],
-    correctAnswer: "Larger address space",
-    category: "Computer Networks"
-  },
-  {
-    id: 62,
-    question: "Which design pattern ensures a class has only one instance?",
-    options: ["Factory", "Singleton", "Observer", "Strategy"],
-    correctAnswer: "Singleton",
-    category: "Software Engineering"
-  },
-  {
-    id: 63,
-    question: "What is the worst-case space complexity of merge sort?",
-    options: ["O(1)", "O(log n)", "O(n)", "O(n log n)"],
+    id: 30, type: "fill_blank",
+    question: "The time complexity of linear search in the worst case is ______.",
+    options: [],
     correctAnswer: "O(n)",
-    category: "Algorithms"
+    category: "Algorithm Analysis",
   },
   {
-    id: 64,
-    question: "In relational databases, what is a candidate key?",
-    options: [
-      "A key that is being considered for primary key",
-      "A foreign key",
-      "A composite key",
-      "An index key"
+    id: 44, type: "match_pairs",
+    question: "Match each algorithm with its technique.",
+    options: [],
+    correctAnswer: "{\"Merge sort\": \"Divide and conquer\", \"0/1 Knapsack\": \"Dynamic programming\", \"N-Queens\": \"Backtracking\"}",
+    category: "Algorithm Design",
+    pairs: [
+      { left: "Merge sort", right: "Divide and conquer" },
+      { left: "0/1 Knapsack", right: "Dynamic programming" },
+      { left: "N-Queens", right: "Backtracking" },
     ],
-    correctAnswer: "A key that is being considered for primary key",
-    category: "DBMS"
   },
   {
-    id: 65,
-    question: "What is the main purpose of an operating system kernel?",
-    options: [
-      "Manage user interface",
-      "Manage system resources",
-      "Execute applications",
-      "Store files"
+    id: 58, type: "multiple_select",
+    question: "Which statements about binary search are correct?",
+    options: ["Input must be sorted", "It repeatedly halves the search interval", "Worst-case time is O(log n)", "It always checks every element"],
+    correctAnswer: "[\"Input must be sorted\", \"It repeatedly halves the search interval\", \"Worst-case time is O(log n)\"]",
+    category: "Divide and Conquer",
+  },
+  {
+    id: 3, type: "mcq",
+    question: "Which recurrence is associated with merge sort?",
+    options: ["T(n)=T(n-1)+1", "T(n)=2T(n/2)+O(n)", "T(n)=T(n/2)+O(1)", "T(n)=nT(n-1)"],
+    correctAnswer: "T(n)=2T(n/2)+O(n)",
+    category: "Divide and Conquer",
+  },
+  {
+    id: 17, type: "true_false",
+    question: "Merge sort follows the divide-and-conquer technique.",
+    options: ["True", "False"],
+    correctAnswer: "True",
+    category: "Divide and Conquer",
+  },
+  {
+    id: 31, type: "fill_blank",
+    question: "Binary search requires the input data to be ______.",
+    options: [],
+    correctAnswer: "sorted",
+    category: "Divide and Conquer",
+  },
+  {
+    id: 45, type: "match_pairs",
+    question: "Match each problem with its main objective.",
+    options: [],
+    correctAnswer: "{\"Job sequencing\": \"Maximize profit\", \"Sum of Subsets\": \"Find target-sum subset\", \"TSP\": \"Minimum-cost tour\"}",
+    category: "Optimization",
+    pairs: [
+      { left: "Job sequencing", right: "Maximize profit" },
+      { left: "Sum of Subsets", right: "Find target-sum subset" },
+      { left: "TSP", right: "Minimum-cost tour" },
     ],
-    correctAnswer: "Manage system resources",
-    category: "Operating Systems"
   },
   {
-    id: 66,
-    question: "Which data structure is used to implement recursion?",
-    options: ["Queue", "Stack", "Array", "Tree"],
-    correctAnswer: "Stack",
-    category: "Data Structures"
+    id: 59, type: "multiple_select",
+    question: "Which are divide-and-conquer algorithms?",
+    options: ["Merge sort", "Quick sort", "Binary search", "Dijkstra's algorithm"],
+    correctAnswer: "[\"Merge sort\", \"Quick sort\", \"Binary search\"]",
+    category: "Divide and Conquer",
   },
   {
-    id: 67,
-    question: "What does API stand for?",
-    options: [
-      "Application Program Interface",
-      "Application Programming Interface",
-      "Applied Program Interface",
-      "Advanced Programming Interface"
+    id: 4, type: "mcq",
+    question: "In the standard 0/1 Knapsack DP table, what does DP[i][w] represent?",
+    options: ["Minimum number of items", "Maximum profit using first i items and capacity w", "Weight of item i", "Total number of subsets"],
+    correctAnswer: "Maximum profit using first i items and capacity w",
+    category: "Dynamic Programming",
+  },
+  {
+    id: 18, type: "true_false",
+    question: "In 0/1 Knapsack, an item can be selected more than once.",
+    options: ["True", "False"],
+    correctAnswer: "False",
+    category: "Dynamic Programming",
+  },
+  {
+    id: 32, type: "fill_blank",
+    question: "Merge sort divides the array into smaller ______.",
+    options: [],
+    correctAnswer: "subarrays",
+    category: "Divide and Conquer",
+  },
+  {
+    id: 46, type: "match_pairs",
+    question: "Match each algorithm with its typical time complexity.",
+    options: [],
+    correctAnswer: "{\"Binary search\": \"O(log n)\", \"Merge sort\": \"O(n log n)\", \"Linear search\": \"O(n)\"}",
+    category: "Algorithm Analysis",
+    pairs: [
+      { left: "Binary search", right: "O(log n)" },
+      { left: "Merge sort", right: "O(n log n)" },
+      { left: "Linear search", right: "O(n)" },
     ],
-    correctAnswer: "Application Programming Interface",
-    category: "Software Engineering"
   },
   {
-    id: 68,
-    question: "Which protocol is used for secure web communication?",
-    options: ["HTTP", "HTTPS", "FTP", "SMTP"],
-    correctAnswer: "HTTPS",
-    category: "Computer Networks"
+    id: 60, type: "multiple_select",
+    question: "Which are valid properties of 0/1 Knapsack?",
+    options: ["Each item is either taken or not taken", "A DP table can be used", "An item may be taken fractionally", "The goal is to maximize profit within capacity"],
+    correctAnswer: "[\"Each item is either taken or not taken\", \"A DP table can be used\", \"The goal is to maximize profit within capacity\"]",
+    category: "Dynamic Programming",
   },
   {
-    id: 69,
-    question: "What is the primary purpose of version control systems?",
-    options: [
-      "Compile code",
-      "Track changes in files",
-      "Execute programs",
-      "Debug applications"
+    id: 5, type: "mcq",
+    question: "Which condition is required for Dijkstra's algorithm to work correctly?",
+    options: ["All edge weights are non-negative", "Graph must be a tree", "Graph must be complete", "All edge weights must be equal"],
+    correctAnswer: "All edge weights are non-negative",
+    category: "Greedy",
+  },
+  {
+    id: 19, type: "true_false",
+    question: "Dijkstra's algorithm is suitable for graphs with negative edge weights.",
+    options: ["True", "False"],
+    correctAnswer: "False",
+    category: "Greedy",
+  },
+  {
+    id: 33, type: "fill_blank",
+    question: "The recurrence T(n)=2T(n/2)+n has time complexity ______.",
+    options: [],
+    correctAnswer: "O(n log n)",
+    category: "Divide and Conquer",
+  },
+  {
+    id: 47, type: "match_pairs",
+    question: "Match each term with its description.",
+    options: [],
+    correctAnswer: "{\"Greedy method\": \"Local best choice\", \"Dynamic programming\": \"Store subproblem results\", \"Backtracking\": \"Explore and undo choices\"}",
+    category: "Algorithm Design",
+    pairs: [
+      { left: "Greedy method", right: "Local best choice" },
+      { left: "Dynamic programming", right: "Store subproblem results" },
+      { left: "Backtracking", right: "Explore and undo choices" },
     ],
-    correctAnswer: "Track changes in files",
-    category: "Software Engineering"
   },
   {
-    id: 70,
-    question: "Which sorting algorithm has the best average-case time complexity?",
-    options: ["Bubble Sort", "Selection Sort", "Quick Sort", "Insertion Sort"],
-    correctAnswer: "Quick Sort",
-    category: "Algorithms"
-  }
+    id: 61, type: "multiple_select",
+    question: "Which statements about Dijkstra's algorithm are correct?",
+    options: ["It finds shortest paths from a source", "It assumes non-negative edge weights", "It uses tentative distances", "It is a sorting algorithm"],
+    correctAnswer: "[\"It finds shortest paths from a source\", \"It assumes non-negative edge weights\", \"It uses tentative distances\"]",
+    category: "Greedy",
+  },
+  {
+    id: 6, type: "mcq",
+    question: "The main aim of the N-Queens problem is to place N queens so that:",
+    options: ["Every row has two queens", "No two queens attack each other", "All queens are on one diagonal", "Queens occupy only corner cells"],
+    correctAnswer: "No two queens attack each other",
+    category: "Backtracking",
+  },
+  {
+    id: 20, type: "true_false",
+    question: "In the N-Queens problem, no two queens can share the same column.",
+    options: ["True", "False"],
+    correctAnswer: "True",
+    category: "Backtracking",
+  },
+  {
+    id: 34, type: "fill_blank",
+    question: "In 0/1 Knapsack, each item is either selected or ______.",
+    options: [],
+    correctAnswer: "not selected",
+    category: "Dynamic Programming",
+  },
+  {
+    id: 48, type: "match_pairs",
+    question: "Match each graph concept with its meaning.",
+    options: [],
+    correctAnswer: "{\"Vertex\": \"Node\", \"Edge\": \"Connection\", \"Weighted edge\": \"Edge with cost\"}",
+    category: "Graph Algorithms",
+    pairs: [
+      { left: "Vertex", right: "Node" },
+      { left: "Edge", right: "Connection" },
+      { left: "Weighted edge", right: "Edge with cost" },
+    ],
+  },
+  {
+    id: 62, type: "multiple_select",
+    question: "Which constraints apply to the N-Queens problem?",
+    options: ["No two queens share a row", "No two queens share a column", "No two queens share a diagonal", "All queens must be in one row"],
+    correctAnswer: "[\"No two queens share a row\", \"No two queens share a column\", \"No two queens share a diagonal\"]",
+    category: "Backtracking",
+  },
+  {
+    id: 7, type: "mcq",
+    question: "Which method is commonly used to solve the Sum of Subsets problem?",
+    options: ["Backtracking", "Linear search", "Bubble sort", "Hashing"],
+    correctAnswer: "Backtracking",
+    category: "Backtracking",
+  },
+  {
+    id: 21, type: "true_false",
+    question: "Backtracking can prune a partial solution when it violates a constraint.",
+    options: ["True", "False"],
+    correctAnswer: "True",
+    category: "Backtracking",
+  },
+  {
+    id: 35, type: "fill_blank",
+    question: "Dijkstra's algorithm repeatedly selects the unvisited vertex with the smallest tentative ______.",
+    options: [],
+    correctAnswer: "distance",
+    category: "Greedy",
+  },
+  {
+    id: 49, type: "match_pairs",
+    question: "Match each recurrence with its common result.",
+    options: [],
+    correctAnswer: "{\"T(n)=T(n/2)+1\": \"O(log n)\", \"T(n)=2T(n/2)+n\": \"O(n log n)\", \"T(n)=T(n-1)+n\": \"O(n\u00b2)\"}",
+    category: "Algorithm Analysis",
+    pairs: [
+      { left: "T(n)=T(n/2)+1", right: "O(log n)" },
+      { left: "T(n)=2T(n/2)+n", right: "O(n log n)" },
+      { left: "T(n)=T(n-1)+n", right: "O(n\u00b2)" },
+    ],
+  },
+  {
+    id: 63, type: "multiple_select",
+    question: "Which are features of backtracking?",
+    options: ["Builds a solution step by step", "Checks constraints on partial solutions", "Can undo a choice", "Never explores alternatives"],
+    correctAnswer: "[\"Builds a solution step by step\", \"Checks constraints on partial solutions\", \"Can undo a choice\"]",
+    category: "Backtracking",
+  },
+  {
+    id: 8, type: "mcq",
+    question: "In job sequencing with deadlines, the objective is generally to:",
+    options: ["Minimize the number of jobs", "Maximize total profit of selected jobs", "Maximize deadlines", "Arrange jobs alphabetically"],
+    correctAnswer: "Maximize total profit of selected jobs",
+    category: "Greedy",
+  },
+  {
+    id: 22, type: "true_false",
+    question: "The worst-case time complexity of quick sort is O(n\u00b2).",
+    options: ["True", "False"],
+    correctAnswer: "True",
+    category: "Divide and Conquer",
+  },
+  {
+    id: 36, type: "fill_blank",
+    question: "The N-Queens problem is commonly solved using ______.",
+    options: [],
+    correctAnswer: "backtracking",
+    category: "Backtracking",
+  },
+  {
+    id: 50, type: "match_pairs",
+    question: "Match each problem with the suitable method.",
+    options: [],
+    correctAnswer: "{\"Shortest path with non-negative weights\": \"Dijkstra\", \"0/1 Knapsack\": \"Dynamic programming\", \"N-Queens\": \"Backtracking\"}",
+    category: "Algorithm Design",
+    pairs: [
+      { left: "Shortest path with non-negative weights", right: "Dijkstra" },
+      { left: "0/1 Knapsack", right: "Dynamic programming" },
+      { left: "N-Queens", right: "Backtracking" },
+    ],
+  },
+  {
+    id: 64, type: "multiple_select",
+    question: "Which statements about job sequencing are correct?",
+    options: ["Each job has a deadline", "Each job has a profit", "A job generally takes one unit of time in the basic model", "The objective is always to minimize profit"],
+    correctAnswer: "[\"Each job has a deadline\", \"Each job has a profit\", \"A job generally takes one unit of time in the basic model\"]",
+    category: "Greedy",
+  },
+  {
+    id: 9, type: "mcq",
+    question: "What is the time complexity of merge sort in the worst case?",
+    options: ["O(n)", "O(log n)", "O(n log n)", "O(n²)"],
+    correctAnswer: "O(n log n)",
+    category: "Divide and Conquer",
+  },
+  {
+    id: 23, type: "true_false",
+    question: "In job sequencing, a job must be scheduled on or before its deadline.",
+    options: ["True", "False"],
+    correctAnswer: "True",
+    category: "Greedy",
+  },
+  {
+    id: 37, type: "fill_blank",
+    question: "In job sequencing with deadlines, jobs are usually arranged in decreasing order of ______.",
+    options: [],
+    correctAnswer: "profit",
+    category: "Greedy",
+  },
+  {
+    id: 51, type: "match_pairs",
+    question: "Match each sorting algorithm with its property.",
+    options: [],
+    correctAnswer: "{\"Merge sort\": \"Stable divide-and-conquer sort\", \"Quick sort\": \"Partition-based sort\", \"Insertion sort\": \"Builds sorted prefix\"}",
+    category: "Sorting",
+    pairs: [
+      { left: "Merge sort", right: "Stable divide-and-conquer sort" },
+      { left: "Quick sort", right: "Partition-based sort" },
+      { left: "Insertion sort", right: "Builds sorted prefix" },
+    ],
+  },
+  {
+    id: 65, type: "multiple_select",
+    question: "Which are common dynamic programming properties or elements?",
+    options: ["Overlapping subproblems", "Optimal substructure", "Memoization", "Random pivot selection"],
+    correctAnswer: "[\"Overlapping subproblems\", \"Optimal substructure\", \"Memoization\"]",
+    category: "Dynamic Programming",
+  },
+  {
+    id: 10, type: "mcq",
+    question: "Which case does Big-O notation commonly describe?",
+    options: ["Asymptotic upper bound", "Asymptotic lower bound", "Exact running time only", "Memory address"],
+    correctAnswer: "Asymptotic upper bound",
+    category: "Algorithm Analysis",
+  },
+  {
+    id: 24, type: "true_false",
+    question: "Big-Theta represents a tight asymptotic bound.",
+    options: ["True", "False"],
+    correctAnswer: "True",
+    category: "Algorithm Analysis",
+  },
+  {
+    id: 38, type: "fill_blank",
+    question: "A tight asymptotic bound is represented by Big-______ notation.",
+    options: [],
+    correctAnswer: "Theta",
+    category: "Algorithm Analysis",
+  },
+  {
+    id: 52, type: "match_pairs",
+    question: "Match each N-Queens constraint with the placement rule.",
+    options: [],
+    correctAnswer: "{\"Same row\": \"At most one queen\", \"Same column\": \"At most one queen\", \"Same diagonal\": \"No shared diagonal\"}",
+    category: "Backtracking",
+    pairs: [
+      { left: "Same row", right: "At most one queen" },
+      { left: "Same column", right: "At most one queen" },
+      { left: "Same diagonal", right: "No shared diagonal" },
+    ],
+  },
+  {
+    id: 66, type: "multiple_select",
+    question: "Which statements about merge sort are correct?",
+    options: ["It uses divide and conquer", "Its worst-case time is O(n log n)", "It is stable in its standard form", "Its worst-case time is O(n²)"],
+    correctAnswer: "[\"It uses divide and conquer\", \"Its worst-case time is O(n log n)\", \"It is stable in its standard form\"]",
+    category: "Divide and Conquer",
+  },
+  {
+    id: 11, type: "mcq",
+    question: "In a multistage graph, an optimal path is commonly computed using:",
+    options: ["Dynamic programming", "Selection sort", "Linear probing", "Inorder traversal"],
+    correctAnswer: "Dynamic programming",
+    category: "Dynamic Programming",
+  },
+  {
+    id: 25, type: "true_false",
+    question: "Dynamic programming can be useful when subproblems overlap.",
+    options: ["True", "False"],
+    correctAnswer: "True",
+    category: "Dynamic Programming",
+  },
+  {
+    id: 39, type: "fill_blank",
+    question: "The technique that stores results of solved subproblems is called ______ programming.",
+    options: [],
+    correctAnswer: "dynamic",
+    category: "Dynamic Programming",
+  },
+  {
+    id: 53, type: "match_pairs",
+    question: "Match each DP term with its meaning.",
+    options: [],
+    correctAnswer: "{\"State\": \"Subproblem description\", \"Transition\": \"Relation between states\", \"Base case\": \"Smallest solved state\"}",
+    category: "Dynamic Programming",
+    pairs: [
+      { left: "State", right: "Subproblem description" },
+      { left: "Transition", right: "Relation between states" },
+      { left: "Base case", right: "Smallest solved state" },
+    ],
+  },
+  {
+    id: 67, type: "multiple_select",
+    question: "Which statements about Big-Theta are correct?",
+    options: ["It gives a tight asymptotic bound", "It gives both upper and lower bounds asymptotically", "It describes exact runtime for every input", "It ignores constant factors asymptotically"],
+    correctAnswer: "[\"It gives a tight asymptotic bound\", \"It gives both upper and lower bounds asymptotically\", \"It ignores constant factors asymptotically\"]",
+    category: "Algorithm Analysis",
+  },
+  {
+    id: 12, type: "mcq",
+    question: "Which technique explores a solution and abandons it when it cannot lead to a valid answer?",
+    options: ["Backtracking", "Greedy selection", "Merge operation", "Hashing"],
+    correctAnswer: "Backtracking",
+    category: "Backtracking",
+  },
+  {
+    id: 26, type: "true_false",
+    question: "A multistage graph contains vertices divided into stages.",
+    options: ["True", "False"],
+    correctAnswer: "True",
+    category: "Dynamic Programming",
+  },
+  {
+    id: 40, type: "fill_blank",
+    question: "A path in a multistage graph moves from an earlier stage to a ______ stage.",
+    options: [],
+    correctAnswer: "later",
+    category: "Dynamic Programming",
+  },
+  {
+    id: 54, type: "match_pairs",
+    question: "Match each job-sequencing term with its meaning.",
+    options: [],
+    correctAnswer: "{\"Profit\": \"Reward for job\", \"Deadline\": \"Latest allowed slot\", \"Time slot\": \"One job position\"}",
+    category: "Greedy",
+    pairs: [
+      { left: "Profit", right: "Reward for job" },
+      { left: "Deadline", right: "Latest allowed slot" },
+      { left: "Time slot", right: "One job position" },
+    ],
+  },
+  {
+    id: 68, type: "multiple_select",
+    question: "Which are valid stages in solving a dynamic programming problem?",
+    options: ["Define states", "Write a transition", "Set base cases", "Ignore subproblem relationships"],
+    correctAnswer: "[\"Define states\", \"Write a transition\", \"Set base cases\"]",
+    category: "Dynamic Programming",
+  },
+  {
+    id: 13, type: "mcq",
+    question: "What is the average-case time complexity of quick sort?",
+    options: ["O(n)", "O(log n)", "O(n log n)", "O(n² log n)"],
+    correctAnswer: "O(n log n)",
+    category: "Divide and Conquer",
+  },
+  {
+    id: 27, type: "true_false",
+    question: "The Sum of Subsets problem searches for subsets whose sum equals a target.",
+    options: ["True", "False"],
+    correctAnswer: "True",
+    category: "Backtracking",
+  },
+  {
+    id: 41, type: "fill_blank",
+    question: "The target value in the Sum of Subsets problem is the required subset ______.",
+    options: [],
+    correctAnswer: "sum",
+    category: "Backtracking",
+  },
+  {
+    id: 55, type: "match_pairs",
+    question: "Match each complexity class with an example growth rate.",
+    options: [],
+    correctAnswer: "{\"Constant\": \"O(1)\", \"Linear\": \"O(n)\", \"Quadratic\": \"O(n\u00b2)\"}",
+    category: "Algorithm Analysis",
+    pairs: [
+      { left: "Constant", right: "O(1)" },
+      { left: "Linear", right: "O(n)" },
+      { left: "Quadratic", right: "O(n\u00b2)" },
+    ],
+  },
+  {
+    id: 69, type: "multiple_select",
+    question: "Which statements about the Sum of Subsets problem are correct?",
+    options: ["It uses a target sum", "A solution is a subset of given values", "Backtracking can be used", "Every input value must be selected"],
+    correctAnswer: "[\"It uses a target sum\", \"A solution is a subset of given values\", \"Backtracking can be used\"]",
+    category: "Backtracking",
+  },
+  {
+    id: 14, type: "mcq",
+    question: "The Travelling Salesperson Problem asks for a minimum-cost tour that:",
+    options: ["Visits each city exactly once and returns to start", "Visits only one city", "Uses the maximum-cost edges", "Avoids returning to the start"],
+    correctAnswer: "Visits each city exactly once and returns to start",
+    category: "Optimization",
+  },
+  {
+    id: 28, type: "true_false",
+    question: "In a state-space tree, every node must always be a complete solution.",
+    options: ["True", "False"],
+    correctAnswer: "False",
+    category: "Backtracking",
+  },
+  {
+    id: 42, type: "fill_blank",
+    question: "The worst-case time complexity of bubble sort is ______.",
+    options: [],
+    correctAnswer: "O(n\u00b2)",
+    category: "Algorithm Analysis",
+  },
+  {
+    id: 56, type: "match_pairs",
+    question: "Match each branch-and-bound term with its role.",
+    options: [],
+    correctAnswer: "{\"Branch\": \"Create subproblems\", \"Bound\": \"Estimate best possible value\", \"Prune\": \"Discard unpromising node\"}",
+    category: "Optimization",
+    pairs: [
+      { left: "Branch", right: "Create subproblems" },
+      { left: "Bound", right: "Estimate best possible value" },
+      { left: "Prune", right: "Discard unpromising node" },
+    ],
+  },
+  {
+    id: 70, type: "multiple_select",
+    question: "Which statements about the Travelling Salesperson Problem are correct?",
+    options: ["It seeks a minimum-cost tour", "A tour visits every city", "The tour returns to its starting city", "It is always solved optimally by choosing the nearest next city"],
+    correctAnswer: "[\"It seeks a minimum-cost tour\", \"A tour visits every city\", \"The tour returns to its starting city\"]",
+    category: "Optimization",
+  },
 ];

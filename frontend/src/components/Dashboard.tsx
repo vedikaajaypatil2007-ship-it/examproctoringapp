@@ -13,15 +13,15 @@ const Dashboard: React.FC<DashboardProps> = ({ user, onStartExam, onLogout }) =>
     {
       id: 1,
       subject: 'Applied Mathematics',
-      date: '2025-01-15',
+      date: '2026-12-23',
       time: '10:00 AM',
       duration: '2 hours',
       status: 'Available'
     },
     {
       id: 2,
-      subject: 'Computer Science Engineering',
-      date: '2025-01-15',
+      subject: 'IDSAAA',
+      date: '2026-11-15',
       time: '2:00 PM',
       duration: '1.5 hours',
       status: 'Available'
@@ -29,7 +29,7 @@ const Dashboard: React.FC<DashboardProps> = ({ user, onStartExam, onLogout }) =>
     {
       id: 3,
       subject: 'Science & Technology',
-      date: '2025-01-16',
+      date: '2026-12-16',
       time: '9:00 AM',
       duration: '2 hours',
       status: 'Upcoming'

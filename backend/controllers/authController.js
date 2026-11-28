@@ -1,5 +1,6 @@
 import bcrypt from "bcryptjs";
 import pool from "../config/db.js";
+import jwt from "jsonwebtoken";
 
 export const login = async (req, res) => {
   console.log("LOGIN CONTROLLER HIT");
@@ -47,8 +48,17 @@ export const login = async (req, res) => {
         );
       }
     }
-
+const token = jwt.sign(
+  {
+    id: userData.id,
+    role: userData.role,
+    studentId: studentInfo?.student_id || null,
+  },
+  process.env.JWT_SECRET,
+  { expiresIn: "1d" }
+);
     res.status(200).json({
+      token,
       message: "Login Success ✅",
       user: {
         id: userData.id,

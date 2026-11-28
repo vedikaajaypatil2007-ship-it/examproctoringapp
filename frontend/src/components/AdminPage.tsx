@@ -2,11 +2,11 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Users, Mic, MicOff, Camera, CameraOff, Download, AlertTriangle, Eye, Volume2, VolumeX, Bell, Wifi, WifiOff, Clock, UserCheck, Headphones, X, BookOpen, Trophy, Activity, TrendingUp, Image } from 'lucide-react';
 import { studentMonitoringService, StudentStatus, StudentActivity, StudentSnapshot } from '../services/StudentMonitoringService';
 import { getAdminStats, fetchAllAdminStudents } from '../api';
-
+ 
 interface AdminPageProps {
   onLogout: () => void;
 }
-
+ 
 const AdminPage: React.FC<AdminPageProps> = ({ onLogout }) => {
   const [students, setStudents] = useState<StudentStatus[]>([]);
   const [selectedStudent, setSelectedStudent] = useState<StudentStatus | null>(null);
@@ -29,24 +29,21 @@ const AdminPage: React.FC<AdminPageProps> = ({ onLogout }) => {
   const [lastStudentAppeared, setLastStudentAppeared] = useState<StudentStatus | null>(null);
   const [selectedStudentActivities, setSelectedStudentActivities] = useState<StudentActivity[]>([]);
   const [dbStats, setDbStats] = useState({ totalStudents: 0, totalExams: 0, averageScore: 0 });
-
-  const mediaRecorderRef = useRef<MediaRecorder | null>(null);
+ 
   const recordingStartTime = useRef<number>(0);
-  const studentAudioRef = useRef<HTMLAudioElement | null>(null);
-  const studentStreamRef = useRef<MediaStream | null>(null);
-
+ 
   // Subscribe to monitoring service updates
   useEffect(() => {
     // Load initial data
     const initialStatuses = studentMonitoringService.getAllStudentStatuses();
     setStudents(initialStatuses);
-
+ 
     const initialActivities = studentMonitoringService.getRecentActivities(20);
     setRecentActivities(initialActivities);
-
+ 
     const unsubscribeStatus = studentMonitoringService.onStatusUpdate((statuses) => {
       setStudents(statuses);
-
+ 
       // Track the last student who appeared
       if (statuses.length > 0) {
         const latestStudent = statuses[statuses.length - 1];
@@ -55,27 +52,27 @@ const AdminPage: React.FC<AdminPageProps> = ({ onLogout }) => {
         }
       }
     });
-
+ 
     const unsubscribeActivity = studentMonitoringService.onActivity((activity) => {
       setRecentActivities(prev => [activity, ...prev.slice(0, 19)]); // Keep last 20 activities
-
+ 
       // Add to selected student activities if it matches
       if (selectedStudent && activity.studentId === selectedStudent.id) {
         setSelectedStudentActivities(prev => [activity, ...prev.slice(0, 19)]);
       }
-
+ 
       // Show notification for high severity activities
       if (activity.severity === 'high' && showNotifications) {
         showBrowserNotification(activity);
       }
     });
-
+ 
     const unsubscribeSnapshot = selectedStudent
       ? studentMonitoringService.onSnapshotUpdate((snaps) => {
         setSnapshots(snaps);
       })
       : undefined;
-
+ 
     // Load existing recordings from localStorage
     const loadExistingRecordings = () => {
       try {
@@ -97,9 +94,9 @@ const AdminPage: React.FC<AdminPageProps> = ({ onLogout }) => {
         console.error('Error loading recordings from localStorage:', error);
       }
     };
-
+ 
     loadExistingRecordings();
-
+ 
     // Load snapshots for selected student from service and localStorage
     if (selectedStudent) {
       const loadedSnapshots = studentMonitoringService.getStudentSnapshots(selectedStudent.id);
@@ -123,7 +120,7 @@ const AdminPage: React.FC<AdminPageProps> = ({ onLogout }) => {
         setSnapshots(loadedSnapshots);
       }
     }
-
+ 
     return () => {
       unsubscribeStatus();
       unsubscribeActivity();
@@ -132,7 +129,7 @@ const AdminPage: React.FC<AdminPageProps> = ({ onLogout }) => {
       }
     };
   }, [showNotifications, lastStudentAppeared, selectedStudent])
-
+ 
   const showBrowserNotification = (activity: StudentActivity) => {
     if ('Notification' in window && Notification.permission === 'granted') {
       const student = students.find(s => s.id === activity.studentId);
@@ -143,7 +140,7 @@ const AdminPage: React.FC<AdminPageProps> = ({ onLogout }) => {
       });
     }
   };
-
+ 
   const requestNotificationPermission = async () => {
     if ('Notification' in window && Notification.permission === 'default') {
       const permission = await Notification.requestPermission();
@@ -152,7 +149,7 @@ const AdminPage: React.FC<AdminPageProps> = ({ onLogout }) => {
       }
     }
   };
-
+ 
   useEffect(() => {
     const fetchStats = async () => {
       try {
@@ -168,7 +165,7 @@ const AdminPage: React.FC<AdminPageProps> = ({ onLogout }) => {
         console.error("Failed to fetch admin stats:", err);
       }
     };
-
+ 
     const fetchStudents = async () => {
       try {
         const result = await fetchAllAdminStudents();
@@ -180,10 +177,10 @@ const AdminPage: React.FC<AdminPageProps> = ({ onLogout }) => {
         console.error("Failed to fetch students from DB:", err);
       }
     };
-
+ 
     fetchStats();
     fetchStudents();
-
+ 
     // Refresh data every 30 seconds
     const interval = setInterval(() => {
       fetchStats();
@@ -191,10 +188,10 @@ const AdminPage: React.FC<AdminPageProps> = ({ onLogout }) => {
     }, 30000);
     return () => clearInterval(interval);
   }, []);
-
+ 
   useEffect(() => {
     requestNotificationPermission();
-
+ 
     // Final cleanup on unmount
     return () => {
       stopRecording();
@@ -202,7 +199,7 @@ const AdminPage: React.FC<AdminPageProps> = ({ onLogout }) => {
       stopAudioMonitoring();
     };
   }, []);
-
+ 
   // Audio monitoring setup
   useEffect(() => {
     if (isAudioEnabled && selectedStudent) {
@@ -210,16 +207,16 @@ const AdminPage: React.FC<AdminPageProps> = ({ onLogout }) => {
     } else {
       stopAudioMonitoring();
     }
-
+ 
     return () => stopAudioMonitoring();
   }, [isAudioEnabled, selectedStudent]);
-
+ 
   // unsubscribe handler reference for audio activity listener
   const audioActivityUnsub = useRef<(() => void) | null>(null);
-
+ 
   const startAudioMonitoring = async () => {
     if (!selectedStudent) return;
-
+ 
     try {
       const success = await studentMonitoringService.startAudioMonitoring(selectedStudent.id);
       if (success) {
@@ -237,7 +234,7 @@ const AdminPage: React.FC<AdminPageProps> = ({ onLogout }) => {
       console.error('Error starting audio monitoring:', error);
     }
   };
-
+ 
   const stopAudioMonitoring = () => {
     studentMonitoringService.stopAudioMonitoring();
     setAudioLevel(0);
@@ -246,7 +243,7 @@ const AdminPage: React.FC<AdminPageProps> = ({ onLogout }) => {
       audioActivityUnsub.current = null;
     }
   };
-
+ 
   // cleanup when selected student changes
   useEffect(() => {
     return () => {
@@ -256,169 +253,40 @@ const AdminPage: React.FC<AdminPageProps> = ({ onLogout }) => {
       }
     };
   }, [selectedStudent]);
-
+ 
   // Function to listen to student's audio
   const startListeningToStudent = async () => {
     if (!selectedStudent) return;
-
-    try {
-      // Request access to student's microphone (this would be the student's actual audio in a real implementation)
-      const stream = await navigator.mediaDevices.getUserMedia({
-        audio: {
-          echoCancellation: false,
-          noiseSuppression: false,
-          autoGainControl: false
-        }
-      });
-
-      studentStreamRef.current = stream;
-
-      // Create audio element to play student's audio
-      if (studentAudioRef.current) {
-        studentAudioRef.current.srcObject = stream;
-        studentAudioRef.current.play();
-        setIsListeningToStudent(true);
-      }
-
-      // Record activity
-      studentMonitoringService.recordActivity(
-        selectedStudent.id,
-        'speaking',
-        `Admin started listening to ${selectedStudent.name}`,
-        'low'
-      );
-
-    } catch (error) {
-      console.error('Error listening to student audio:', error);
-      alert('Unable to access student audio. Please ensure permissions are granted.');
-    }
-  };
-
-  const stopListeningToStudent = () => {
-    if (studentStreamRef.current) {
-      studentStreamRef.current.getTracks().forEach(track => track.stop());
-      studentStreamRef.current = null;
-    }
-
-    if (studentAudioRef.current) {
-      studentAudioRef.current.pause();
-      studentAudioRef.current.srcObject = null;
-    }
-
+ 
     setIsListeningToStudent(false);
-
-    // Record activity
-    if (selectedStudent) {
-      studentMonitoringService.recordActivity(
-        selectedStudent.id,
-        'silent',
-        `Admin stopped listening to ${selectedStudent.name}`,
-        'low'
-      );
-    }
+    alert('Student audio is unavailable because a real-time student audio connection is not connected yet.');
   };
-
+ 
+  const stopListeningToStudent = () => {
+    setIsListeningToStudent(false);
+  };
+ 
   const startRecording = async () => {
     if (!selectedStudent) return;
-
-    try {
-      const stream = await navigator.mediaDevices.getUserMedia({
-        video: { width: 1280, height: 720 },
-        audio: true
-      });
-
-      // Try different MIME types for better compatibility
-      let mimeType = 'video/webm;codecs=vp9,opus';
-      if (!MediaRecorder.isTypeSupported(mimeType)) {
-        mimeType = 'video/webm;codecs=vp8,opus';
-      }
-      if (!MediaRecorder.isTypeSupported(mimeType)) {
-        mimeType = 'video/mp4';
-      }
-
-      mediaRecorderRef.current = new MediaRecorder(stream, {
-        mimeType: mimeType,
-        videoBitsPerSecond: 2500000, // 2.5 Mbps for good quality
-        audioBitsPerSecond: 128000   // 128 kbps for audio
-      });
-
-      const chunks: Blob[] = [];
-
-      mediaRecorderRef.current.ondataavailable = (event) => {
-        if (event.data.size > 0) {
-          chunks.push(event.data);
-        }
-      };
-
-      mediaRecorderRef.current.onstop = () => {
-        const blob = new Blob(chunks, { type: mimeType });
-        const recordingId = `recording_${Date.now()}`;
-        const duration = Math.floor((Date.now() - recordingStartTime.current) / 1000);
-
-        // Create recording object
-        const newRecording = {
-          id: recordingId,
-          studentId: selectedStudent.id,
-          timestamp: new Date(),
-          duration: duration,
-          blob: blob,
-          studentName: selectedStudent.name,
-          enrollmentNo: selectedStudent.enrollmentNo
-        };
-
-        setRecordings(prev => [...prev, newRecording]);
-
-        // Store recording in localStorage for demo purposes
-        const recordings = JSON.parse(localStorage.getItem('examRecordings') || '[]');
-        recordings.push({
-          ...newRecording,
-          timestamp: newRecording.timestamp.toISOString(),
-          blob: URL.createObjectURL(blob),
-          studentName: selectedStudent.name,
-          enrollmentNo: selectedStudent.enrollmentNo
-        });
-        localStorage.setItem('examRecordings', JSON.stringify(recordings));
-
-        // Show success message
-        alert(`Recording saved successfully! Duration: ${Math.floor(duration / 60)}:${(duration % 60).toString().padStart(2, '0')}`);
-      };
-
-      mediaRecorderRef.current.start(1000); // Collect data every second
-      setIsRecording(true);
-      recordingStartTime.current = Date.now();
-
-      // Record activity
-      studentMonitoringService.recordActivity(
-        selectedStudent.id,
-        'camera_on',
-        `Admin started recording ${selectedStudent.name}'s exam session`,
-        'medium'
-      );
-
-    } catch (error) {
-      console.error('Error starting recording:', error);
-      alert('Unable to start recording. Please ensure camera and microphone permissions are granted.');
-    }
+ 
+    setIsRecording(false);
+    alert('Student recording is unavailable because a real-time student video stream is not connected yet.');
   };
-
+ 
   const stopRecording = () => {
-    if (mediaRecorderRef.current && isRecording) {
-      mediaRecorderRef.current.stop();
-      mediaRecorderRef.current.stream.getTracks().forEach(track => track.stop());
-      setIsRecording(false);
-    }
+    setIsRecording(false);
   };
-
+ 
   const downloadRecording = (recordingId: string) => {
     // First try to find in current recordings state
     let recording = recordings.find(r => r.id === recordingId);
-
+ 
     if (!recording) {
       // Fallback to localStorage
       const storedRecordings = JSON.parse(localStorage.getItem('examRecordings') || '[]');
       recording = storedRecordings.find((r: any) => r.id === recordingId);
     }
-
+ 
     if (recording) {
       try {
         // Create blob URL if needed
@@ -428,19 +296,19 @@ const AdminPage: React.FC<AdminPageProps> = ({ onLogout }) => {
         } else {
           blobUrl = recording.blob; // It's already a string URL
         }
-
+ 
         const link = document.createElement('a');
         link.href = blobUrl;
         link.download = `exam_recording_${recording.studentName || recording.studentId}_${recording.timestamp.toLocaleDateString().replace(/\//g, '-')}_${recording.timestamp.toLocaleTimeString().replace(/:/g, '-')}.webm`;
         document.body.appendChild(link);
         link.click();
         document.body.removeChild(link);
-
+ 
         // Clean up blob URL if we created one
         if (recording.blob instanceof Blob) {
           URL.revokeObjectURL(blobUrl);
         }
-
+ 
         // Record download activity
         if (selectedStudent) {
           studentMonitoringService.recordActivity(
@@ -458,22 +326,22 @@ const AdminPage: React.FC<AdminPageProps> = ({ onLogout }) => {
       alert('Recording not found. It may have been removed.');
     }
   };
-
+ 
   const sendWarning = (studentId: string) => {
     studentMonitoringService.sendWarning(studentId);
   };
-
+ 
   const deleteRecording = (recordingId: string) => {
     if (window.confirm('Are you sure you want to delete this recording? This action cannot be undone.')) {
       // Remove from current state
       setRecordings(prev => prev.filter(r => r.id !== recordingId));
-
+ 
       // Remove from localStorage
       try {
         const storedRecordings = JSON.parse(localStorage.getItem('examRecordings') || '[]');
         const updatedRecordings = storedRecordings.filter((r: any) => r.id !== recordingId);
         localStorage.setItem('examRecordings', JSON.stringify(updatedRecordings));
-
+ 
         // Record activity
         if (selectedStudent) {
           studentMonitoringService.recordActivity(
@@ -488,47 +356,45 @@ const AdminPage: React.FC<AdminPageProps> = ({ onLogout }) => {
       }
     }
   };
-
+ 
   const refreshMonitoringData = () => {
-    // Force refresh of student data
     const currentStudents = studentMonitoringService.getAllStudentStatuses();
     setStudents(currentStudents);
-
-    // Refresh activities
-    setRecentActivities([]);
-
-    // Show success message
+ 
+    const currentActivities = studentMonitoringService.getRecentActivities(20);
+    setRecentActivities(currentActivities);
+ 
     alert('Monitoring data refreshed successfully!');
   };
-
+ 
   const disconnectAllStudents = () => {
     if (window.confirm('Are you sure you want to disconnect all students? This will simulate a network issue.')) {
       students.forEach(student => {
         studentMonitoringService.disconnectStudent(student.id);
       });
-      alert('All students have been disconnected.');
+      alert('Local dashboard simulation: student statuses are marked disconnected. This does not disconnect their devices.');
     }
   };
-
+ 
   const reconnectAllStudents = () => {
     students.forEach(student => {
       studentMonitoringService.reconnectStudent(student.id);
     });
-    alert('All students have been reconnected.');
+    alert('Local dashboard simulation: student statuses are marked reconnected. This does not reconnect their devices.');
   };
-
+ 
   const getStatusColor = (student: StudentStatus) => {
     if (!student.isOnline) return 'text-red-500';
     if (student.warnings > 0) return 'text-yellow-500';
     return 'text-green-500';
   };
-
+ 
   const getStatusIcon = (student: StudentStatus) => {
     if (!student.isOnline) return <WifiOff className="h-4 w-4" />;
     if (student.warnings > 0) return <AlertTriangle className="h-4 w-4" />;
     return <Wifi className="h-4 w-4" />;
   };
-
+ 
   const getConnectionQualityColor = (quality: string) => {
     switch (quality) {
       case 'excellent': return 'text-green-500';
@@ -538,7 +404,7 @@ const AdminPage: React.FC<AdminPageProps> = ({ onLogout }) => {
       default: return 'text-gray-500';
     }
   };
-
+ 
   const getConnectionQualityIcon = (quality: string) => {
     switch (quality) {
       case 'excellent': return <Wifi className="h-4 w-4" />;
@@ -548,18 +414,18 @@ const AdminPage: React.FC<AdminPageProps> = ({ onLogout }) => {
       default: return <Wifi className="h-4 w-4" />;
     }
   };
-
+ 
   // Calculate statistics
   const studentsInExam = students.filter(s => s.isInExam).length;
   const studentsOnline = students.filter(s => s.isOnline).length;
   const studentsWithWarnings = students.filter(s => s.warnings > 0).length;
-
+ 
   // Format time
   const formatTime = (seconds: number): string => {
     const hours = Math.floor(seconds / 3600);
     const minutes = Math.floor((seconds % 3600) / 60);
     const secs = seconds % 60;
-
+ 
     if (hours > 0) {
       return `${hours}h ${minutes}m ${secs}s`;
     } else if (minutes > 0) {
@@ -568,12 +434,11 @@ const AdminPage: React.FC<AdminPageProps> = ({ onLogout }) => {
       return `${secs}s`;
     }
   };
-
+ 
   return (
     <div className="min-h-screen bg-gray-50">
       {/* Hidden audio element for student audio */}
-      <audio ref={studentAudioRef} autoPlay muted={false} />
-
+ 
       {/* Header */}
       <div className="bg-white shadow-sm border-b">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -624,7 +489,7 @@ const AdminPage: React.FC<AdminPageProps> = ({ onLogout }) => {
                       examHistory: s.examHistory
                     }))
                   };
-
+ 
                   const dataStr = JSON.stringify(exportData, null, 2);
                   const dataBlob = new Blob([dataStr], { type: 'application/json' });
                   const url = URL.createObjectURL(dataBlob);
@@ -662,7 +527,7 @@ const AdminPage: React.FC<AdminPageProps> = ({ onLogout }) => {
           </div>
         </div>
       </div>
-
+ 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
         {/* Last Student Appeared Alert */}
         {lastStudentAppeared && (
@@ -689,7 +554,7 @@ const AdminPage: React.FC<AdminPageProps> = ({ onLogout }) => {
             </div>
           </div>
         )}
-
+ 
         {/* Enhanced Statistics Cards */}
         <div className="grid grid-cols-1 md:grid-cols-6 gap-6 mb-6">
           <div className="bg-white rounded-lg shadow-sm border p-6">
@@ -703,7 +568,7 @@ const AdminPage: React.FC<AdminPageProps> = ({ onLogout }) => {
               </div>
             </div>
           </div>
-
+ 
           <div className="bg-white rounded-lg shadow-sm border p-6">
             <div className="flex items-center">
               <div className="p-2 bg-green-100 rounded-lg">
@@ -715,7 +580,7 @@ const AdminPage: React.FC<AdminPageProps> = ({ onLogout }) => {
               </div>
             </div>
           </div>
-
+ 
           <div className="bg-white rounded-lg shadow-sm border p-6">
             <div className="flex items-center">
               <div className="p-2 bg-purple-100 rounded-lg">
@@ -727,7 +592,7 @@ const AdminPage: React.FC<AdminPageProps> = ({ onLogout }) => {
               </div>
             </div>
           </div>
-
+ 
           <div className="bg-white rounded-lg shadow-sm border p-6">
             <div className="flex items-center">
               <div className="p-2 bg-yellow-100 rounded-lg">
@@ -739,7 +604,7 @@ const AdminPage: React.FC<AdminPageProps> = ({ onLogout }) => {
               </div>
             </div>
           </div>
-
+ 
           <div className="bg-white rounded-lg shadow-sm border p-6">
             <div className="flex items-center">
               <div className="p-2 bg-indigo-100 rounded-lg">
@@ -751,7 +616,7 @@ const AdminPage: React.FC<AdminPageProps> = ({ onLogout }) => {
               </div>
             </div>
           </div>
-
+ 
           <div className="bg-white rounded-lg shadow-sm border p-6">
             <div className="flex items-center">
               <div className="p-2 bg-pink-100 rounded-lg">
@@ -764,7 +629,7 @@ const AdminPage: React.FC<AdminPageProps> = ({ onLogout }) => {
             </div>
           </div>
         </div>
-
+ 
         {/* Students Currently Taking Exams */}
         <div className="mb-6">
           <div className="bg-white rounded-lg shadow-sm border p-6">
@@ -848,7 +713,7 @@ const AdminPage: React.FC<AdminPageProps> = ({ onLogout }) => {
             })()}
           </div>
         </div>
-
+ 
         {/* Students Who Completed Exams */}
         <div className="mb-6">
           <div className="bg-white rounded-lg shadow-sm border p-6">
@@ -913,7 +778,7 @@ const AdminPage: React.FC<AdminPageProps> = ({ onLogout }) => {
             })()}
           </div>
         </div>
-
+ 
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
           {/* Enhanced Student List */}
           <div className="lg:col-span-1">
@@ -1006,7 +871,7 @@ const AdminPage: React.FC<AdminPageProps> = ({ onLogout }) => {
                 </div>
               )}
             </div>
-
+ 
             {/* Recent Activities */}
             <div className="bg-white rounded-lg shadow-sm border p-6 mt-6">
               <h3 className="text-lg font-semibold text-gray-900 mb-4">Recent Activities</h3>
@@ -1044,7 +909,7 @@ const AdminPage: React.FC<AdminPageProps> = ({ onLogout }) => {
               </div>
             </div>
           </div>
-
+ 
           {/* Enhanced Student Monitoring */}
           <div className="lg:col-span-3">
             {selectedStudent ? (
@@ -1073,7 +938,7 @@ const AdminPage: React.FC<AdminPageProps> = ({ onLogout }) => {
                     >
                       {isAudioEnabled ? <Volume2 className="h-5 w-5" /> : <VolumeX className="h-5 w-5" />}
                     </button>
-
+ 
                     {/* Listen to Student Audio */}
                     {!isListeningToStudent ? (
                       <button
@@ -1094,7 +959,7 @@ const AdminPage: React.FC<AdminPageProps> = ({ onLogout }) => {
                         <span>Stop</span>
                       </button>
                     )}
-
+ 
                     {/* Recording Controls */}
                     {!isRecording ? (
                       <button
@@ -1115,7 +980,7 @@ const AdminPage: React.FC<AdminPageProps> = ({ onLogout }) => {
                         <span>Stop Recording</span>
                       </button>
                     )}
-
+ 
                     {/* Recording Status */}
                     {isRecording && (
                       <div className="flex items-center space-x-2 px-3 py-2 bg-red-100 text-red-800 rounded-lg">
@@ -1128,7 +993,7 @@ const AdminPage: React.FC<AdminPageProps> = ({ onLogout }) => {
                     )}
                   </div>
                 </div>
-
+ 
                 {/* Enhanced Status Grid */}
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
                   <div className="bg-gray-50 p-4 rounded-lg">
@@ -1140,7 +1005,7 @@ const AdminPage: React.FC<AdminPageProps> = ({ onLogout }) => {
                       {selectedStudent.isOnline ? 'Online' : 'Offline'}
                     </p>
                   </div>
-
+ 
                   <div className="bg-gray-50 p-4 rounded-lg">
                     <div className="flex items-center space-x-2">
                       {selectedStudent.isCameraOn ? (
@@ -1154,7 +1019,7 @@ const AdminPage: React.FC<AdminPageProps> = ({ onLogout }) => {
                       {selectedStudent.isCameraOn ? 'Active' : 'Inactive'}
                     </p>
                   </div>
-
+ 
                   <div className="bg-gray-50 p-4 rounded-lg">
                     <div className="flex items-center space-x-2">
                       {selectedStudent.isMicOn ? (
@@ -1168,7 +1033,7 @@ const AdminPage: React.FC<AdminPageProps> = ({ onLogout }) => {
                       {selectedStudent.isMicOn ? 'Active' : 'Inactive'}
                     </p>
                   </div>
-
+ 
                   <div className="bg-gray-50 p-4 rounded-lg">
                     <div className="flex items-center space-x-2">
                       <AlertTriangle className="h-4 w-4 text-yellow-500" />
@@ -1177,7 +1042,7 @@ const AdminPage: React.FC<AdminPageProps> = ({ onLogout }) => {
                     <p className="text-lg font-semibold mt-1">{selectedStudent.warnings}</p>
                   </div>
                 </div>
-
+ 
                 {/* Enhanced Student Information */}
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
                   <div className="bg-gray-50 p-4 rounded-lg">
@@ -1201,7 +1066,7 @@ const AdminPage: React.FC<AdminPageProps> = ({ onLogout }) => {
                     <p className="text-lg font-semibold mt-1">{selectedStudent.activityCount}</p>
                   </div>
                 </div>
-
+ 
                 {/* Exam History Section */}
                 {selectedStudent.examHistory.length > 0 && (
                   <div className="mb-6">
@@ -1230,7 +1095,7 @@ const AdminPage: React.FC<AdminPageProps> = ({ onLogout }) => {
                           <div className="text-sm text-gray-600">Last Score</div>
                         </div>
                       </div>
-
+ 
                       {/* Recent Exam Details */}
                       <div className="space-y-2">
                         {selectedStudent.examHistory.slice(-3).reverse().map((exam, index) => (
@@ -1253,7 +1118,7 @@ const AdminPage: React.FC<AdminPageProps> = ({ onLogout }) => {
                     </div>
                   </div>
                 )}
-
+ 
                 {/* Exam Status */}
                 {selectedStudent.isInExam && selectedStudent.examStartTime && (
                   <div className="bg-purple-50 border border-purple-200 rounded-lg p-4 mb-6">
@@ -1266,7 +1131,7 @@ const AdminPage: React.FC<AdminPageProps> = ({ onLogout }) => {
                     </p>
                   </div>
                 )}
-
+ 
                 {/* Audio Level Monitor */}
                 {isAudioEnabled && (
                   <div className="mb-6">
@@ -1290,7 +1155,7 @@ const AdminPage: React.FC<AdminPageProps> = ({ onLogout }) => {
                     </div>
                   </div>
                 )}
-
+ 
                 {/* Snapshots Section */}
                 <div className="mb-6">
                   <div className="flex items-center justify-between mb-3">
@@ -1366,7 +1231,7 @@ const AdminPage: React.FC<AdminPageProps> = ({ onLogout }) => {
                     </div>
                   )}
                 </div>
-
+ 
                 {/* Student Activities */}
                 <div className="mb-6">
                   <h3 className="text-lg font-medium text-gray-900 mb-3 flex items-center">
@@ -1398,7 +1263,7 @@ const AdminPage: React.FC<AdminPageProps> = ({ onLogout }) => {
                     )}
                   </div>
                 </div>
-
+ 
                 {/* Action Buttons */}
                 <div className="flex space-x-3">
                   <button
@@ -1425,7 +1290,7 @@ const AdminPage: React.FC<AdminPageProps> = ({ onLogout }) => {
             )}
           </div>
         </div>
-
+ 
         {/* Comprehensive Exam Monitoring Dashboard */}
         <div className="mt-8">
           <div className="bg-white rounded-lg shadow-sm border p-6">
@@ -1433,7 +1298,7 @@ const AdminPage: React.FC<AdminPageProps> = ({ onLogout }) => {
               <Activity className="h-5 w-5 mr-2 text-indigo-600" />
               Real-Time Exam Monitoring Dashboard
             </h2>
-
+ 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {/* Live Exam Sessions */}
               <div className="bg-gradient-to-br from-purple-50 to-blue-50 p-4 rounded-lg border border-purple-200">
@@ -1449,7 +1314,7 @@ const AdminPage: React.FC<AdminPageProps> = ({ onLogout }) => {
                   </div>
                 )}
               </div>
-
+ 
               {/* Connection Quality Overview */}
               <div className="bg-gradient-to-br from-green-50 to-emerald-50 p-4 rounded-lg border border-green-200">
                 <div className="flex items-center justify-between mb-3">
@@ -1471,7 +1336,7 @@ const AdminPage: React.FC<AdminPageProps> = ({ onLogout }) => {
                   </div>
                 </div>
               </div>
-
+ 
               {/* Security Alerts */}
               <div className="bg-gradient-to-br from-red-50 to-pink-50 p-4 rounded-lg border border-red-200">
                 <div className="flex items-center justify-between mb-3">
@@ -1486,7 +1351,7 @@ const AdminPage: React.FC<AdminPageProps> = ({ onLogout }) => {
                   </div>
                 )}
               </div>
-
+ 
               {/* Camera & Mic Status */}
               <div className="bg-gradient-to-br from-blue-50 to-cyan-50 p-4 rounded-lg border border-blue-200">
                 <div className="flex items-center justify-between mb-3">
@@ -1508,7 +1373,7 @@ const AdminPage: React.FC<AdminPageProps> = ({ onLogout }) => {
                   </div>
                 </div>
               </div>
-
+ 
               {/* Exam Progress Tracking */}
               <div className="bg-gradient-to-br from-yellow-50 to-orange-50 p-4 rounded-lg border border-yellow-200">
                 <div className="flex items-center justify-between mb-3">
@@ -1545,7 +1410,7 @@ const AdminPage: React.FC<AdminPageProps> = ({ onLogout }) => {
                   </div>
                 </div>
               </div>
-
+ 
               {/* System Health */}
               <div className="bg-gradient-to-br from-emerald-50 to-teal-50 p-4 rounded-lg border border-emerald-200">
                 <div className="flex items-center justify-between mb-3">
@@ -1568,7 +1433,7 @@ const AdminPage: React.FC<AdminPageProps> = ({ onLogout }) => {
                 </div>
               </div>
             </div>
-
+ 
             {/* Quick Actions */}
             <div className="mt-6 pt-6 border-t border-gray-200">
               <h3 className="text-sm font-medium text-gray-700 mb-3">Quick Actions</h3>
@@ -1615,7 +1480,7 @@ const AdminPage: React.FC<AdminPageProps> = ({ onLogout }) => {
                         connectionQuality: s.connectionQuality
                       }))
                     };
-
+ 
                     const dataStr = JSON.stringify(report, null, 2);
                     const dataBlob = new Blob([dataStr], { type: 'application/json' });
                     const url = URL.createObjectURL(dataBlob);
@@ -1636,7 +1501,7 @@ const AdminPage: React.FC<AdminPageProps> = ({ onLogout }) => {
             </div>
           </div>
         </div>
-
+ 
         {/* Enhanced Recordings Section */}
         <div className="mt-8">
           <div className="bg-white rounded-lg shadow-sm border p-6">
@@ -1666,7 +1531,7 @@ const AdminPage: React.FC<AdminPageProps> = ({ onLogout }) => {
                 )}
               </div>
             </div>
-
+ 
             {/* Recording Statistics */}
             {recordings.length > 0 && (
               <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
@@ -1702,7 +1567,7 @@ const AdminPage: React.FC<AdminPageProps> = ({ onLogout }) => {
                 </div>
               </div>
             )}
-
+ 
             {recordings.length === 0 ? (
               <div className="text-center py-8">
                 <Camera className="h-12 w-12 text-gray-400 mx-auto mb-3" />
@@ -1726,7 +1591,7 @@ const AdminPage: React.FC<AdminPageProps> = ({ onLogout }) => {
                     By Student
                   </button>
                 </div>
-
+ 
                 {/* Recordings Grid */}
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                   {recordings.map((recording) => {
@@ -1749,7 +1614,7 @@ const AdminPage: React.FC<AdminPageProps> = ({ onLogout }) => {
                             <div className="text-xs text-gray-500">Duration</div>
                           </div>
                         </div>
-
+ 
                         <div className="space-y-2 text-sm mb-4">
                           <div className="flex justify-between">
                             <span className="text-gray-600">Recorded:</span>
@@ -1773,7 +1638,7 @@ const AdminPage: React.FC<AdminPageProps> = ({ onLogout }) => {
                             <span className="font-medium text-green-600">HD (720p)</span>
                           </div>
                         </div>
-
+ 
                         {/* Download Options */}
                         <div className="space-y-2 mb-4">
                           <div className="text-xs font-medium text-gray-600">Download Options:</div>
@@ -1796,7 +1661,7 @@ const AdminPage: React.FC<AdminPageProps> = ({ onLogout }) => {
                             </button>
                           </div>
                         </div>
-
+ 
                         <div className="flex space-x-2">
                           <button
                             onClick={() => {
@@ -1829,5 +1694,5 @@ const AdminPage: React.FC<AdminPageProps> = ({ onLogout }) => {
     </div>
   );
 };
-
+ 
 export default AdminPage;
